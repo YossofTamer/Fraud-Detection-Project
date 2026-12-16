@@ -1,0 +1,8 @@
+streamlit==1.63.0
+joblib
+scikit-learn==1.9.0
+pandas
+numpy
+matplotlib
+shap
+google-genai

@@ -1,0 +1,29 @@
+# Python virtual environments
+.venv/
+.venv311/
+venv/
+env/
+
+# Secrets and API keys
+.streamlit/secrets.toml
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code & Jupyter
+.vscode/
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large datasets (>100 MB GitHub limit) & runtime history
+financial_txns.csv
+financial_txns.parquet
+*.csv
+*.parquet
+transaction_history.csv
