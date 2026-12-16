@@ -27,3 +27,8 @@ financial_txns.parquet
 *.parquet
 transaction_history.csv
 !financial_txns_sample.csv
+
+# Assignment PDFs (keep local only)
+ML_Project_Requirements_Final.pdf
+Task 2 for ML.pdf
+Task 3 for ML.pdf
