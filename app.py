@@ -23,7 +23,9 @@ st.set_page_config(
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_FILE = os.path.join(BASE_DIR, "best_fraud_detection_pipeline(1).joblib")
-DATA_FILE = os.path.join(BASE_DIR, "financial_txns.csv")
+FULL_DATA_FILE = os.path.join(BASE_DIR, "financial_txns.csv")
+SAMPLE_DATA_FILE = os.path.join(BASE_DIR, "financial_txns_sample.csv")
+DATA_FILE = FULL_DATA_FILE if os.path.exists(FULL_DATA_FILE) else SAMPLE_DATA_FILE
 HISTORY_FILE = os.path.join(BASE_DIR, "transaction_history.csv")
 
 # The model was trained with these 17 features.
@@ -294,7 +296,7 @@ page = st.sidebar.radio(
 
 st.sidebar.divider()
 st.sidebar.caption("Model: best_fraud_detection_pipeline(1).joblib")
-st.sidebar.caption("Dataset: financial_txns.csv")
+st.sidebar.caption(f"Dataset: {os.path.basename(DATA_FILE)}")
 
 
 # =========================================================

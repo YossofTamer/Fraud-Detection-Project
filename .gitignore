@@ -24,6 +24,6 @@ Thumbs.db
 # Large datasets (>100 MB GitHub limit) & runtime history
 financial_txns.csv
 financial_txns.parquet
-*.csv
 *.parquet
 transaction_history.csv
+!financial_txns_sample.csv
