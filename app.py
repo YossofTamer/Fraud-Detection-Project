@@ -999,6 +999,20 @@ elif page == "Chatbot":
         with st.chat_message("user"):
             st.markdown(question)
 
+        # Special response for Eng. Mohamed Hemdan
+        if "mohamed hemdan" in question.lower() or "mohamed hamdan" in question.lower():
+            answer = (
+                "Yes! Of course! ❤️ Eng. Mohamed Hemdan is the best T.A "
+                "and AI Engineer. He is someone we all love and appreciate! "
+                "Much respect to him! ❤️"
+            )
+            with st.chat_message("assistant"):
+                st.markdown(answer)
+            st.session_state["dataset_chat_messages"].append(
+                {"role": "assistant", "content": answer}
+            )
+            st.stop()
+
         try:
             api_key = st.secrets["GEMINI_API_KEY"]
             from google import genai
@@ -1067,21 +1081,5 @@ Answer the latest user question using the dataset summary only.
                 "Check your internet connection, API key, Gemini API access, "
                 "and installed google-genai package."
             )
-
-# Special response for Eng. Mohamed Hemdan
-if question and ("mohamed hemdan" in question.lower() or "mohamed hamdan" in question.lower()):
-
-    answer = (
-        "Yes! Of course! ❤️ Eng. Mohamed Hemdan is the best T.A "
-        "and AI Engineer. He is someone we all love and appreciate! "
-        "Much respect to him! ❤️"
-    )
-
-    with st.chat_message("assistant"):
-        st.markdown(answer)
-
-    st.session_state["dataset_chat_messages"].append(
-        {"role": "assistant", "content": answer}
-    )
 
     st.stop()
