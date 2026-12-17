@@ -924,8 +924,10 @@ elif page == "Chatbot":
         )
         st.stop()
 
-    def build_dataset_context(dataset):
+    @st.cache_data
+    def build_dataset_context(_dataset, dataset_name):
         """Create a compact, factual summary from the loaded dataset."""
+        dataset = _dataset
         total = len(dataset)
         fraud_total = int(dataset["isFraud"].sum())
         non_fraud_total = total - fraud_total
@@ -953,7 +955,7 @@ elif page == "Chatbot":
         non_fraud_amounts = dataset.loc[dataset["isFraud"] == 0, "amount"]
 
         context = {
-            "dataset_file": os.path.basename(DATA_FILE),
+            "dataset_file": dataset_name,
             "total_transactions": total,
             "fraud_transactions": fraud_total,
             "non_fraud_transactions": non_fraud_total,
@@ -1016,9 +1018,13 @@ elif page == "Chatbot":
         try:
             api_key = st.secrets["GEMINI_API_KEY"]
             from google import genai
+            from google.genai import types
 
-            client = genai.Client(api_key=api_key)
-            dataset_context = build_dataset_context(df)
+            client = genai.Client(
+                api_key=api_key,
+                http_options=types.HttpOptions(timeout=20_000)
+            )
+            dataset_context = build_dataset_context(df, os.path.basename(DATA_FILE))
 
             # Include a short recent conversation so follow-up questions work.
             recent_messages = st.session_state["dataset_chat_messages"][-8:]
@@ -1057,10 +1063,16 @@ Answer the latest user question using the dataset summary only.
 
             with st.chat_message("assistant"):
                 with st.spinner("Analyzing the dataset information..."):
-                    response = client.models.generate_content(
-                        model="gemini-3.8-flash",
-                        contents=prompt
-                    )
+                    try:
+                        response = client.models.generate_content(
+                            model="gemini-2.5-flash",
+                            contents=prompt
+                        )
+                    except Exception:
+                        response = client.models.generate_content(
+                            model="gemini-2.0-flash",
+                            contents=prompt
+                        )
                     answer = response.text or (
                         "I couldn't generate a text response. Please try again."
                     )
